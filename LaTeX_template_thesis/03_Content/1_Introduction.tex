@@ -1,8 +1,127 @@
-\chapter{Introduction}
-Some introducing words \dots
-\section{Motivation}
-Give a general overview on the subject of this thesis! In which context shall the content of this thesis be seen? 
-\section{Research Goal}
-What questions shall be investigated and answered in this thesis? What is the scope of this work?
-\section{Outline of Work}
-What is the structure of this thesis?
+\chapter{Introduction}\label{chapter:introduction}
+\etocsettocstyle{}{}
+\begin{spacing}{0.25}
+    \localtableofcontents
+\end{spacing}
+
+% Telecommunication system is evolving into 6G due to the demand and growth
+
+\section{Context and Motivation}
+\label{section:introduction:context-and-motivation}
+Modern human society rests upon the foundations of an invisible network; a silent fabric enabled by communications infrastructure that binds distributed physical entities into an intelligent, interconnected collective. More than acting as a passive channel for information exchange, these networks have evolved as the essential digital back-bone of our world, tirelessly transforming spatial connectivity into value-added products, services, automated and autonomous processes, and collaborative applications critical to the functioning of the society.
+
+Beneath the connectivity lies a heterogeneous communication infrastructure combining wired and wireless technologies designed to enforce \ac{QoS} constraints --- including bandwidth, latency, jitter and packet loss --- and uphold operator \acp{SLA}. Because wired and wireless media impose fundamentally different physical constraints, their standardization evolved along separate tracks: wired Ethernet IEEE 802.3, indoor wireles under IEEE 802.11 (Wi-Fi) and wide-area cellular networks under the \ac{3GPP}.
+
+The Proliferation of data- and compute-intensive applications, ranging from real-time streaming and deterministic robotic control to autonomous \ac{AI} agents, has driven an architectural overhaul of \acp{NGN}. Through periodic specification releases from 3G to 5G-Advanced, \ac{3GPP} has coordinated operators and vendors to support increasingly demanding use cases, from Augmented and Virtual Reality (AR/VR) to ultra reliable industrial automation \parencite{bertin-2021-toward-6G,tomkos-2020-towar-networ-era}. As of this writing, Release 20 concludes the 5G-Advanced cycle --- introducing enhancement in energy efficiency, \ac{AIML} integration, \ac{NTN} and integrated sensing and communications --- while initiating the transition to 6G. With 6G system requirements approved under TR 22.870 \parencite{3gpp.22.870-release20-2026} and 6G radio reaching final stages under TR 38.914 \parencite{3gpp.38.914-release20-2026}, Release 20 is scheduled for completion by June 2027, paving way for software-defined, disaggregated 6G systems.
+
+\begin{figure}[tbh]
+    \centering
+    \includegraphics[scale=0.55]{1_Introduction/Introduction-Disaggregated_End-to-End_6G_Network_Architecture.drawio.pdf}
+    \caption[Disaggregated End-to-End 6G Network Architecture]{Disaggregated End-to-End 6G Network Architecture}\label{fig:intro:end-to-end-6G-architecture}
+\end{figure}
+
+
+
+
+For example, in 5G, the \ac{3GPP} split the functions of the core network into \ac{VNF} through the so-called \ac{SBA}, by adopting micro-service like architecture inspired from \ac{ETSI-MANO}. Each \ac{VNF} had a dedicated purpose and associated \ac{API} connected to other \acp{VNF} via the service bus. In the \ac{5GNR}, \ac{3GPP} disaggregated a past monolithic \ac{RAN}, into constituent functional splits in the form of \acp{NF} called \ac{CU}, \ac{DU} and \ac{RU}. Depending on the execution environment and the required response time, the \ac{RAN} \acp{NF} can execute 
+\begin{enumerate*}
+\item virtually on top of \ac{COTS} as \ac{VNF} leading to \ac{vRAN}, or
+\item as \acp{CNF} running as containerized microservices on cloud platforms and data centers or,
+\item directly on top of vendor-specific hardware rather than executing on general purpose servers.
+\end{enumerate*}.
+The \ac{O-RAN}, and specifically the \ac{O-RAN} e.V., instead of viewing \ac{RAN} as set of \acp{NF}, it used \ac{CCL} as an instrument to modularize the \ac{RAN} functions based on response times. It then assigned the so-called \ac{RIC} to enable the execution and administration of applications that steer their respective \ac{CCL}. The transport network fulfils the front- and back-haul networks, and data network follows the \ac{SDN} principles, by separating network administrative activities into control and data plane, as \ac{SDN} applications on the network devices led by the \ac{SDN} controllers. Recent surveys in academia show that private networks, also known as campus networks can catalyze the adoption of 6G, where private operators can take advantage of the dis-aggregation, to tailor the technology stack to niche use cases specific to the operating premises of the campus network \cite{han-2021-abstr-survey}. 6G envisions a platform where 3rd party service providers and vendors can interface with proprietarily or openly developed applications or system specific additions into the network ecosystem.
+
+\Autoref{fig:intro:end-to-end-6G-architecture} points to another important observation.
+
+% How are the trends evolving across the different domains of management?
+As the network grew in complexity, the so-called \ac{NMS} came into existence to aide the user
+
+The so-called \ac{NMS} actively assists the network to achieve pre-determined operating point.
+The network operates on achieving the \ac{SLA}, a set of agreements for the services that are made availble.
+
+To coordinate the activities in the network and thereby to steer the network towards an optimal operating point, the network relies on the so-called \ac{NMS} to actively assist in navigating the complex requirements set out by the hosted applications. On a broader view, the \ac{NMS} honors the agreed \ac{SLA} with the help of \ac{BSS} and \ac{OSS}.
+a collection of programmable entities, that together coordinate the managed elements towards achieving the target operation point. Traditionally, \acp{NMS} has acted as a platform, hosting programmable systems with designated roles to manage the underlying domains \parencite{yang-2023-smart-intent-driven-network-management}.
+
+Set of requirements originating from the hosted applications. The network operator can primarily derive the requirements from \ac{SLA} in the form of of \ac{BSS} and \ac{OSS}. The \ac{NMS} provides a second medium that accepts
+
+The \ac{NMS}, plays an active role in assisting and steering the network. The activities of the \ac{NMS} honors the agreed \ac{SLA}, to delivering directed actions to the managed entities in the network. Traditionally, the \acp{NMS} has acted as a platform, hosting programmable entities arranged hierarchically to cohesively manage their respective designated managed entities interfaces associated with the underlying managed elements \parencite{yang-2023-smart-intent-driven-network-management}. To this end, the \ac{NMS} has evolved in parallel to keep up with the arising complexity, jelling the innovations of the depicted domains in \Autoref{fig:intro:modular-pre-6g-architecture} facilitating collaboration between the managed elements towards achieving a broader goal specified by the \ac{SLA}. \ac{NMS} equips a user or operator with a management interface that encapsulates a complex set of instructions into a set of simple commands. The achieved abstraction alleviates an individual from having pre-requisite knowledge and expertise to operate the network. As a consequence, the \ac{NMS} assures the formulation of suitable actions to direct and steer the entity it manages based on the provided requirements and the prevailing system conditions. Distributed management paradigm has a strong influence in building higher-order management functions composed of simpler functions. Therefore, composability through dis-aggregation forms the core of the \ac{NMS}.
+
+Consider a \ac{CCL} that forms the closed management loop consisting of components that
+\begin{enumerate*}
+    \item sense the environment,
+    \item employ a control logic that acts on the sensed information and available context, and
+    \item emit the computed decision back to the environment.
+\end{enumerate*}
+A \ac{CCL} represents an atomic block at the lowest level of abstraction, and composing multiple \acp{CCL} results in a \ac{CCL} higher in the level of abstraction that can steer a collection of managed elements. \Autoref{fig:intro:management-framework} presents a well-established framework for implementing \ac{CCL}; the so called \ac{MAPE-K} loop acts a basis for traditional management systems. The \emph{Knowledge} depicts a substrate that holds the necessary knowledge  in the form as deemed suitable for the use case. The \emph{Monitor} block senses the environment, if needed  \ac{CCL}. The \emph{Analyze} computes a result based on a control logic, and forwards the result to \emph{Plan} for the translation of the generated result
+
+\Autoref{subfig:intro:network-managed-components} depicts a distilled view of the \ac{NMS} with five key infrastructural components:
+\begin{enumerate*}
+    \item the core-network and \ac{RAN}: together deliver the functional features of the cellular network as experienced by the user,
+    \item the cloud: hosts the software-defined blocks through the framework of \ac{VNF} and micro-service like architecture executed on top of specialized or \ac{COTS} computing and storage,
+    \item transport network: glues the participating components by routing the network traffic between them and,
+    \item the \ac{RU} as a hardware device that's physically consisting of the antenna and access technology.
+\end{enumerate*}
+
+\begin{figure}[tbh]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[scale=0.6]{1_Introduction/Introduction-mape-k.drawio.pdf}
+        \caption[The \ac{MAPE-K} Closed Control Loop Management Paradigm]{The \ac{MAPE-K} Closed Control Loop Management Paradigm}
+        \label{subfig:intro:mape-k-paradigm}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[scale=0.7]{1_Introduction/Introduction-Management-Paradigms.drawio.pdf}
+        \caption[The Network Management Paradigm]{Components of a Cellular Network}
+        \label{subfig:intro:network-managed-components}
+    \end{subfigure}
+    \caption[The Network Management Paradigm]{The Closed Loop Network Management Framework}
+    \label{fig:intro:management-framework}
+\end{figure}
+
+To simplify the management of complex network along with assuring agreed \ac{SLA} constraints, the \ac{NMS} has also evolved in parallel to tackle the management and orchestration of the cellular network. Consider \Autoref{subfig:intro:mape-k-paradigm} depicting the management paradigm that applies management actions in a \ac{CCL} following the \ac{MAPE-K} framework.
+% Cloud management trends: VNF and NFVO
+% core-network
+% RAN
+% transport network
+% application management
+% OSS and BSS
+
+
+% What is coming, that is simplification of management interface and abstraction. Previously it was done through PBMC now it has to be done through a better approach.
+
+% Having learnt that AI models can be used, they come with specific challenges related to the capacity of the model, distributed intellilgence, how this all fits together isn't clear.
+% Present the trends AI agentic architecture, distributed appraoch etc.
+
+% set the stage for IBN as the vehicle for introduction of AI into the telecom management.
+
+\section{Problem statement and Major Keyword Definitions}\label{section:introduction:problem-statement-and-keyword-definitons}
+% Start with TM Forum IBN - intent based networking 
+
+% Define the intent, and present the layers of autonomy. How can we reach there?
+
+% What are the major keywords that matter?
+Problem statement and major keyword definitions.
+\section{Key Research Questions Addressed by the Dissertation}\label{section:introduction:key-research-questions}
+% Present the key research questions addressed by the thesis. Get it from the Gemini output.
+
+Key research questions addressed by the dissertation.
+\section{Scope of the Thesis and Major Contributions}\label{section:introduction:scope-of-the-thesis-and-major-contributions}
+% TM Forum and such bodies provide a framework for the use of AI in telecommunication networks.
+
+% Alternatively telecom operators are already gearing up for the introduction of LLMs and agentic architecture.
+
+% Machine learning is already well explored for various advantages it offers, but it cannot hold much of a context.
+
+% Even though frameworks mean something, they do not clearly present a path way for the implementation. Therefore this thesis takes a critical approach towards
+% inclusion of AI into telecommunication networks by handling the necessary questions that appear in practice.
+
+Scope of the thesis and major contributions.
+\section{Research Methodology}\label{section:introduction:research-methodology}
+% In order to achieve the objectives, the thesis takes a section wise approach. Check the AI-SMO architecture and start from there.
+% Use the agile approach, taken at different domains.
+% Prepare a set of steps derived from the architecture to show how the methodology progresses.
+Research methodology.
+\section{Overview}\label{section:introduction:overview}
+% Just present what different chapters mean according to the scope of the thesis.
+Overview

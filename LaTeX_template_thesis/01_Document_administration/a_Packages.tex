@@ -3,7 +3,7 @@
 %------------------------------
 \usepackage[
 	english,					% english language	
-	ngerman,					% new german language
+	english,					% new german language
 ]{babel} 					% language package, second language is DEFAULT
 \usepackage{calc}			% can calculate the length of a string and use it for table colum specifications
 \usepackage[
@@ -26,8 +26,8 @@
 \usepackage{morewrites}		% allows TeX to write to more than 16 files
 \usepackage{pdfpages}
 \usepackage[
-    automark, 				% mark chapter and section names
-    ilines 					% separation line ragged left ausrichten
+	automark, 				% mark chapter and section names
+	ilines 					% separation line ragged left ausrichten
 ]{scrlayer-scrpage}
 \usepackage{textcomp}		% supports the Text Companion fonts, which provide many text symbols, in the TS1 encoding
 \usepackage[
@@ -36,6 +36,7 @@
 	textsize=footnotesize,	% font size of todos
 ]{todonotes}
 \usepackage{xparse}			% define new document level commands
+\usepackage{etoc}
 %------------------------------
 % TABLES
 %------------------------------
@@ -99,7 +100,7 @@
 	labelfont=bf,			% label font bold
 	textformat=period,		% caption ends automatically with full stop
 ]{caption}					% caption package
-\usepackage{enumitem}		% modification of lists
+\usepackage[inline]{enumitem}		% modification of lists
 \usepackage{footnote} 		% footnotes in floats
 \usepackage[
 	framemethod=TikZ,		% use TikZ for frames
@@ -125,7 +126,7 @@
 	bibencoding=utf8,		% .bib file is utf-8 encoded
 	citestyle=authoryear,	% citation stlye in text
 	defernumbers=true,		% correct numbering for numerical references with multiple lists of references
-	dashed=false,			% do not print dash for repeated authors
+	% dashed=false,			% do not print dash for repeated authors
 	date=year,				% only print the year in all references
 	doi=true,				% print doi in references
 	giveninits=true,		% abbreviate first names to initials
@@ -135,7 +136,8 @@
 	maxcitenames=2,			% maximum number of authors in text
 	sorting=nyt,			% sort in order year-name-title
 	sortlocale=auto,		% sorting of the references automatically using babel
-	style=authoryear-comp,		% style of the references
+	% style=authoryear-comp,		% style of the references
+	style=numeric,
 	uniquelist=false,		% author list is not unique (Author A, Author B, Author C = Author A et al.)	
 	uniquename=false,		% see biblatex documentation (basically checks if all authors can be identified by their last name)
 	url=true				% print url in the references
@@ -162,7 +164,7 @@
 % URL
 %------------------------------
 \usepackage{xurl}			% enables linebreak after every symbol
-
+\usepackage{xcolor}
 
 %------------------------------
 % OWN PACKAGES
@@ -170,8 +172,6 @@
 % You can use this area for loading additional packages
 % in this way, it is simpler to pull a new version of the template - you can simply copy this area to the new version
 % make sure that these packages do not require a certain loading order or have dependencies on packages loaded above
-
-
 
 %------------------------------
 % HYPERREF - USUALLY MUST BE LOADED LAST
