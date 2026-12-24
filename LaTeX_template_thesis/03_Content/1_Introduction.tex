@@ -6,13 +6,11 @@
 
 % Telecommunication system is evolving into 6G due to the demand and growth
 
-\section{Context and Motivation}
-\label{section:introduction:context-and-motivation}
-Modern human society rests upon the foundations of an invisible network; a silent fabric enabled by communications infrastructure that binds distributed physical entities into an intelligent, interconnected collective. More than acting as a passive channel for information exchange, these networks have evolved as the essential digital back-bone of our world, tirelessly transforming spatial connectivity into value-added products, services, automated and autonomous processes, and collaborative applications critical to the functioning of the society.
+\section{Context and Motivation}\label{section:introduction:context-and-motivation}
+Modern human society rests upon the foundations of an invisible network, a silent fabric enabled by communications infrastructure that binds distributed physical entities into an intelligent, interconnected collective. More than acting as a passive channel for information exchange, these networks have evolved as the essential digital back-bone of our world, tirelessly transforming spatial connectivity into value-added products, services, automated and autonomous processes, and collaborative applications critical to the functioning of the society. Beneath the connectivity lies a heterogeneous communication infrastructure combining wired and wireless technologies designed to enforce \ac{QoS} constraints ---including bandwidth, latency, jitter and packet loss--- while upholding operator \acp{SLA}. Because wired and wireless media impose fundamentally different physical constraints, their standardization evolved along separate tracks: wired Ethernet IEEE 802.3, indoor wireless under IEEE 802.11 (Wi-Fi) and wide-area cellular networks under the \ac{3GPP}.
 
-Beneath the connectivity lies a heterogeneous communication infrastructure combining wired and wireless technologies designed to enforce \ac{QoS} constraints --- including bandwidth, latency, jitter and packet loss --- and uphold operator \acp{SLA}. Because wired and wireless media impose fundamentally different physical constraints, their standardization evolved along separate tracks: wired Ethernet IEEE 802.3, indoor wireles under IEEE 802.11 (Wi-Fi) and wide-area cellular networks under the \ac{3GPP}.
-
-The Proliferation of data- and compute-intensive applications, ranging from real-time streaming and deterministic robotic control to autonomous \ac{AI} agents, has driven an architectural overhaul of \acp{NGN}. Through periodic specification releases from 3G to 5G-Advanced, \ac{3GPP} has coordinated operators and vendors to support increasingly demanding use cases, from Augmented and Virtual Reality (AR/VR) to ultra reliable industrial automation \parencite{bertin-2021-toward-6G,tomkos-2020-towar-networ-era}. As of this writing, Release 20 concludes the 5G-Advanced cycle --- introducing enhancement in energy efficiency, \ac{AIML} integration, \ac{NTN} and integrated sensing and communications --- while initiating the transition to 6G. With 6G system requirements approved under TR 22.870 \parencite{3gpp.22.870-release20-2026} and 6G radio reaching final stages under TR 38.914 \parencite{3gpp.38.914-release20-2026}, Release 20 is scheduled for completion by June 2027, paving way for software-defined, disaggregated 6G systems.
+% towards disaggregated, software-defined and cloud-native infrastructure
+The \ac{NGN} has undergone architectural overhaul to enable spectrum of data- and compute-intensive applications arising from the recent wave of use cases which include, video streaming (high volume and low latency), robotic control (low volume and deterministic) and \ac{AI} agents (bidirectional and internal fan out into distributed intelligence). As one of the major forces driving the expansion of \ac{NGN}, the cellular network continues to expand the mobility and coverage across geographic areas both small and large. \ac{3GPP} anchors the standardization process of cellular technology, coordinating with ---operators, vendors and users--- resulting open standards that in turn lets the implementation of use cases deemed essential to market dynamics and commercial needs. For example, \ac{AR}, \ac{VR} and ultra reliable industrial automation played vital role in shaping the development of 5G \parencite{bertin-2021-toward-6G,tomkos-2020-towar-networ-era}. As of writing this document, Release 20 concludes the 5G-Advanced cycle ---with enhancement in energy efficiency, \ac{AIML} integration, \ac{NTN} and integrated sensing and communications--- marking the transition to 6G. With 6G system requirements approved under TR 22.870 \parencite{3gpp.22.870-release20-2026} and 6G radio reaching final stages under TR 38.914 \parencite{3gpp.38.914-release20-2026}, Release 20 is scheduled for completion by June 2027, with next releases of cellular network dedicated to 6G.
 
 \begin{figure}[tbh]
     \centering
@@ -20,92 +18,80 @@ The Proliferation of data- and compute-intensive applications, ranging from real
     \caption[Disaggregated End-to-End 6G Network Architecture]{Disaggregated End-to-End 6G Network Architecture}\label{fig:intro:end-to-end-6G-architecture}
 \end{figure}
 
+\Autoref{fig:intro:end-to-end-6G-architecture} showcases a pre-6G network depicted as a system of software-defined logical blocks. The 6G network rests upon established operating principles of the transport network and the cloud, promoting disaggregation and modularity. The transport network employs a collection of \ac{SDN} controllers, with each controller serving as a direct correspondent administrating the underlying network nodes (such as switches and routers, in physical or virtual form). Each \ac{SDN} controller can host one or more \acp{NA} that dispatches commands in the control plane to the network nodes. The \ac{NA} uses the \ac{CCL} framework, where the analysis of telemetry from the network triggers the application logic, resulting in action exercised on the network node, in the form of low level forwarding rules. The changes made by the controller on the network node has a direct and dynamic effect on the network traffic in the data plane. The so-called \ac{NBI} acts as a reactive channel to configure and manage the \ac{NA}, allowing an external entity an access to control the network. With this approach, a complex networking logic gets disaggregated into simpler chunks embedded into the \acp{NA}, with \ac{NBI} used to link with other \acp{NA}. Similarly, the cloud infrastructure has exploited virtualization and containerization as mechanisms to encapsulate executable application into deployable logical blocks. Referred to as the micro-service pattern or just \ac{NF}, the mechanism facilitates a virtual isolation from other tenants in a host, where the host assures the ---compute, memory and networking--- requirements of the \ac{NF}. The application, now transformed into a \ac{NF} with a defined boundary with a dedicated execution environment, exposes through its corresponding \ac{API}, creating the framework for disaggregation through flexible deployment.
 
-
-
-For example, in 5G, the \ac{3GPP} split the functions of the core network into \ac{VNF} through the so-called \ac{SBA}, by adopting micro-service like architecture inspired from \ac{ETSI-MANO}. Each \ac{VNF} had a dedicated purpose and associated \ac{API} connected to other \acp{VNF} via the service bus. In the \ac{5GNR}, \ac{3GPP} disaggregated a past monolithic \ac{RAN}, into constituent functional splits in the form of \acp{NF} called \ac{CU}, \ac{DU} and \ac{RU}. Depending on the execution environment and the required response time, the \ac{RAN} \acp{NF} can execute 
-\begin{enumerate*}
-\item virtually on top of \ac{COTS} as \ac{VNF} leading to \ac{vRAN}, or
-\item as \acp{CNF} running as containerized microservices on cloud platforms and data centers or,
-\item directly on top of vendor-specific hardware rather than executing on general purpose servers.
-\end{enumerate*}.
-The \ac{O-RAN}, and specifically the \ac{O-RAN} e.V., instead of viewing \ac{RAN} as set of \acp{NF}, it used \ac{CCL} as an instrument to modularize the \ac{RAN} functions based on response times. It then assigned the so-called \ac{RIC} to enable the execution and administration of applications that steer their respective \ac{CCL}. The transport network fulfils the front- and back-haul networks, and data network follows the \ac{SDN} principles, by separating network administrative activities into control and data plane, as \ac{SDN} applications on the network devices led by the \ac{SDN} controllers. Recent surveys in academia show that private networks, also known as campus networks can catalyze the adoption of 6G, where private operators can take advantage of the dis-aggregation, to tailor the technology stack to niche use cases specific to the operating premises of the campus network \cite{han-2021-abstr-survey}. 6G envisions a platform where 3rd party service providers and vendors can interface with proprietarily or openly developed applications or system specific additions into the network ecosystem.
-
-\Autoref{fig:intro:end-to-end-6G-architecture} points to another important observation.
+As depicted in \Autoref{fig:intro:end-to-end-6G-architecture}, \ac{3GPP} followed the so-called \ac{SBA} in 5G, with the constituent \acp{NF} assuming a pre-determined but specific purpose chosen from a subset of activities of the core network. The \acp{NF} then communicate among each other through a service bus via their corresponding \ac{API}. In case of \ac{RAN}, \ac{3GPP} split the \ac{gNodeB} into software-defined blocks called \ac{CU} and \ac{DU} based on the required processing power and response times. The \ac{O-RAN}, and specifically the \ac{O-RAN} e.V., used the \ac{CCL} as an instrument to modularize the \ac{RAN} functions. It assigned the so-called \ac{RIC} to administer tasks assigned under the scope of their respective \ac{CCL}. \Autoref{fig:intro:end-to-end-6G-architecture} depicts a management layer representing the consolidated set of interfaces exposed by the system's \ac{NF} and \ac{NA} collective. The \ac{SMO} forms the next abstraction level targeted at automating multi-domain processes composing together curated selection of \acp{CCL}. Extrapolating further, abstractions can have hierarchical layers adapted to the administration work one needs to perform. While such powerful abstractions hide complex workflows of the \ac{NF} accounting to the first layer of abstraction, composing multiple \acp{NF} together by binding their \ac{API} togehter forms the next layers of abstration. Recent survey in academia show that private networks, also known as campus networks can catalyze the adoption of 6G. Prospective private operators can leverage the disaggregation pattern, to tailor the network as needed to their operating requirements \cite{han-2021-abstr-survey}. 6G envisions a platform where 3rd party service providers and vendors can interface with proprietarily or open applications, or system specific additions into the network ecosystem.
 
 % How are the trends evolving across the different domains of management?
-As the network grew in complexity, the so-called \ac{NMS} came into existence to aide the user
-
-The so-called \ac{NMS} actively assists the network to achieve pre-determined operating point.
-The network operates on achieving the \ac{SLA}, a set of agreements for the services that are made availble.
-
-To coordinate the activities in the network and thereby to steer the network towards an optimal operating point, the network relies on the so-called \ac{NMS} to actively assist in navigating the complex requirements set out by the hosted applications. On a broader view, the \ac{NMS} honors the agreed \ac{SLA} with the help of \ac{BSS} and \ac{OSS}.
-a collection of programmable entities, that together coordinate the managed elements towards achieving the target operation point. Traditionally, \acp{NMS} has acted as a platform, hosting programmable systems with designated roles to manage the underlying domains \parencite{yang-2023-smart-intent-driven-network-management}.
-
-Set of requirements originating from the hosted applications. The network operator can primarily derive the requirements from \ac{SLA} in the form of of \ac{BSS} and \ac{OSS}. The \ac{NMS} provides a second medium that accepts
-
-The \ac{NMS}, plays an active role in assisting and steering the network. The activities of the \ac{NMS} honors the agreed \ac{SLA}, to delivering directed actions to the managed entities in the network. Traditionally, the \acp{NMS} has acted as a platform, hosting programmable entities arranged hierarchically to cohesively manage their respective designated managed entities interfaces associated with the underlying managed elements \parencite{yang-2023-smart-intent-driven-network-management}. To this end, the \ac{NMS} has evolved in parallel to keep up with the arising complexity, jelling the innovations of the depicted domains in \Autoref{fig:intro:modular-pre-6g-architecture} facilitating collaboration between the managed elements towards achieving a broader goal specified by the \ac{SLA}. \ac{NMS} equips a user or operator with a management interface that encapsulates a complex set of instructions into a set of simple commands. The achieved abstraction alleviates an individual from having pre-requisite knowledge and expertise to operate the network. As a consequence, the \ac{NMS} assures the formulation of suitable actions to direct and steer the entity it manages based on the provided requirements and the prevailing system conditions. Distributed management paradigm has a strong influence in building higher-order management functions composed of simpler functions. Therefore, composability through dis-aggregation forms the core of the \ac{NMS}.
-
-Consider a \ac{CCL} that forms the closed management loop consisting of components that
-\begin{enumerate*}
-    \item sense the environment,
-    \item employ a control logic that acts on the sensed information and available context, and
-    \item emit the computed decision back to the environment.
-\end{enumerate*}
-A \ac{CCL} represents an atomic block at the lowest level of abstraction, and composing multiple \acp{CCL} results in a \ac{CCL} higher in the level of abstraction that can steer a collection of managed elements. \Autoref{fig:intro:management-framework} presents a well-established framework for implementing \ac{CCL}; the so called \ac{MAPE-K} loop acts a basis for traditional management systems. The \emph{Knowledge} depicts a substrate that holds the necessary knowledge  in the form as deemed suitable for the use case. The \emph{Monitor} block senses the environment, if needed  \ac{CCL}. The \emph{Analyze} computes a result based on a control logic, and forwards the result to \emph{Plan} for the translation of the generated result
-
-\Autoref{subfig:intro:network-managed-components} depicts a distilled view of the \ac{NMS} with five key infrastructural components:
-\begin{enumerate*}
-    \item the core-network and \ac{RAN}: together deliver the functional features of the cellular network as experienced by the user,
-    \item the cloud: hosts the software-defined blocks through the framework of \ac{VNF} and micro-service like architecture executed on top of specialized or \ac{COTS} computing and storage,
-    \item transport network: glues the participating components by routing the network traffic between them and,
-    \item the \ac{RU} as a hardware device that's physically consisting of the antenna and access technology.
-\end{enumerate*}
+As the network grew, the so-called \ac{NMS} evolved in parallel to assist the operator in tackling the management complexity. The \ac{NMS} centralizes the management structure gluing the network components with programmable entities calibrated to the operator's technical and operational know how, thus making administration tasks simple to operate and easy to understand. The \ac{NMS} morphs \ac{OAMP} tasks into simplified interfaces, such that the interface shields the operator from convoluted structures, decisively reducing the exposed control surface and management overhead, thus lowering the time and manual effort leading to reduced \ac{CapEx} and \ac{OpEx}.The operator can harness \ac{FCAPS} capabilities to build collective workflows where the \ac{NMS} translates system wide mandates into tangible network actions. Programmable systems with designated roles form the core of the \ac{NMS} \parencite{yang-2023-smart-intent-driven-network-management}. It draws strong parallels from the software-based disaggregation shown in \Autoref{fig:intro:end-to-end-6G-architecture}, reflected in the form of higher order functions enabling the distributed management paradigm.
 
 \begin{figure}[tbh]
     \centering
-    \begin{subfigure}[b]{0.48\textwidth}
-        \includegraphics[scale=0.6]{1_Introduction/Introduction-mape-k.drawio.pdf}
-        \caption[The \ac{MAPE-K} Closed Control Loop Management Paradigm]{The \ac{MAPE-K} Closed Control Loop Management Paradigm}
-        \label{subfig:intro:mape-k-paradigm}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}[b]{0.48\textwidth}
-        \includegraphics[scale=0.7]{1_Introduction/Introduction-Management-Paradigms.drawio.pdf}
-        \caption[The Network Management Paradigm]{Components of a Cellular Network}
-        \label{subfig:intro:network-managed-components}
-    \end{subfigure}
-    \caption[The Network Management Paradigm]{The Closed Loop Network Management Framework}
-    \label{fig:intro:management-framework}
+    \includegraphics[scale=0.7]{1_Introduction/Introduction-evolving-management-complexity.drawio.pdf}The \ac{NMS} morphs \ac{OAMP} tasks into simplified interfaces, such that the interface shields the operator from convoluted structures, decisively reducing the exposed control surface and management overhead, thus lowering the time and manual effort leading to reduced \ac{CapEx} and \ac{OpEx}.
+    \caption[Evolution of Network Management Paradigms Toward Intent-based and Organic Networks]{Evolution of Network Management Paradigms Toward Intent-based and Organic Networks}\label{fig:intro:evolving-management-paradigms}
 \end{figure}
 
-To simplify the management of complex network along with assuring agreed \ac{SLA} constraints, the \ac{NMS} has also evolved in parallel to tackle the management and orchestration of the cellular network. Consider \Autoref{subfig:intro:mape-k-paradigm} depicting the management paradigm that applies management actions in a \ac{CCL} following the \ac{MAPE-K} framework.
-% Cloud management trends: VNF and NFVO
-% core-network
-% RAN
-% transport network
-% application management
-% OSS and BSS
+\Autoref{fig:intro:evolving-management-paradigms} shows the evolution of network management paradigms according to the collection of interfaces exposed by the network components. To counter the growing complexity of the network, the \ac{NMS} absrobed complex workflows, and abstracted them into simple commands. The \ac{CCL} framework following ---monitor, analyze and act-- cycle, enabled automation with simplified interfaces as building blocks. The combination of \ac{CCL} and the automated mecahnisms enabled the \ac{NMS} to adapt to the evolving network states. Then \ac{PBMC} enabled the consolidation of automated workflows, where policies specify if-this-then-that behavior, coupling one or more management processes together. Because policies take shape during the design phase, large efforts flow into coordinating collective behavior of a managed component. Beyond that, as the number of policies grew, it led to an explosion of the state space making the \ac{NMS} expensive to re-design and maintain. Advances in \ac{AIML} have triggered the next wave of innovation, showing possibilities of moving design-time complexity into run-time learning. \acp{ANN} have a small form factor compared to a web of policies, as they absorb complex patterns directly from training datasets, drastically reducing the manual efforts specifying the collective behavior. Inclusion of \ac{ANN} further reduces the control surface where the operator can just specify high level goals. The current advances focus on using intents as carrier of high level but complex goals that the \ac{NMS} can solve autonomously.
 
+\begin{figure}[tbh]
+    \centering
+    \includegraphics[scale=0.55]{1_Introduction/Introduction-police-rule-state-space-explosion.drawio.pdf}
+    \caption[Combinatorial Rule and State Explosion in Cross Domain Policy-Based Slice Assurance]{Combinatorial Rule and State Explosion in Cross Domain Policy-Based Slice Assurance}\label{fig:intro:policy-state-space-explosion}
+\end{figure}
 
-% What is coming, that is simplification of management interface and abstraction. Previously it was done through PBMC now it has to be done through a better approach.
+Consider a network mandated to respect \ac{URLLC} goal of at least 1O ms with 99.99\% confidence. \Autoref{fig:intro:policy-state-space-explosion} depicts the management complexity when performed through \ac{PBMC}. The \ac{NMS} employs a series of stages to formulate the rules suitable to solve the specified goal. The first stage identifies the core conditions the goal affects, such as ---which underlying technical domains contribute to the decision making, the throughput the applications requires and if handover has to be expected---. The identified conditions then emit the necessary rules needed to arrive at the decision. Depending on the nature of the selected rule, it might have further dependencies, sprawling more rules. In addition, the \ac{NMS} has to track the system state while reaching a decision point which may need a human involvement. Because rules can't be generated on the fly without verification, they have to be well thought out during the design phase of the \ac{NMS}. As the complexity grows, the \ac{CapEx} and \ac{OpEx} compounds with each version of the \ac{NMS} shipping more features to tackle the evolving landscape of the network.
 
-% Having learnt that AI models can be used, they come with specific challenges related to the capacity of the model, distributed intellilgence, how this all fits together isn't clear.
-% Present the trends AI agentic architecture, distributed appraoch etc.
+\begin{figure}[tbh]
+    \centering
+    \includegraphics[scale=0.55]{1_Introduction/Introduction-compaction-with-AI-ML.drawio.pdf}
+    \caption[Compact \ac{AIML} Intent-Based Control for Cross-Domain Slice Adaptation]{Compact \ac{AIML} Intent-Based Control for Cross-Domain Slice Adaptation}\label{fig:intro:ai-ml-compaction}
+\end{figure}
 
-% set the stage for IBN as the vehicle for introduction of AI into the telecom management.
+\Autoref{fig:intro:ai-ml-compaction} depicts the process of \ac{AIML} driven decision to achieve the \ac{URLLC} goal. In theory, \ac{AIML} models learn patterns from training datasets, automating the process of mapping a combination of inputs to the output. This alleviates the daunting process of declaratively mapping rules with policies as shown in \Autoref{fig:intro:policy-state-space-explosion}, replacing the labour-intensive design-time effort with run-time adaptability of the model. \Autoref{fig:intro:ai-ml-compaction} shows the compaction of state space explosion. The model stems from a pre-determined context space, consisting of network state populated by multi-domain telemetry. The combination of context along with the dataset tailored to the use case trains the model specific to the operating environment. The model can narrow down to the most probable action and it can adapt by receiving feedback when the predicted action didn't meet the expected behavior, to enable run-time flexibility.
+
+The abstraction mechanisms offered by \ac{NMS} becomes more prominent for campus network operators who lack the operational know-how and technical expertise. With growing ecosystem, private network operators may not have the adequate \ac{CapEx} and \ac{OpEx} to administer and take advantage of the resulting feature rich network. The \ac{NMS} intends to simplify further in the direction of organic intent-based networks such that the operator provides simple goals and the \ac{NMS} formulates the optimal network. \ac{NMS} acts like a glue between the ever evolving network on the one hand, and the expectation of a minimal, simple, powerful interface expected by the user or operator on the other.
 
 \section{Problem statement and Major Keyword Definitions}\label{section:introduction:problem-statement-and-keyword-definitons}
-% Start with TM Forum IBN - intent based networking 
+\Autoref{section:introduction:context-and-motivation} showed the importance of a \ac{NMS} primarily and more importantly emphasized the adoption of \ac{AIML} mechanisms to further simplify the management interface, in the direction of autonomous networking. The shift in paradigm has to consider aspects related to the \ac{AIML} mechanisms driven by data and model architectures, agnostic to the underlying technology. Although the benefits of using \ac{AIML} remain clear, private network operators have to work with diverse data streams, and have to choose model architectures suitable to the resource and latency requirements of the execution environment.
 
-% Define the intent, and present the layers of autonomy. How can we reach there?
+% Diagram with fixed context and fixed query
+\begin{figure}[tbh]
+    \centering
+    \includegraphics[scale=0.6]{1_Introduction/Introduction-intro.problem-statement.fixed_vs_flexible.drawio.pdf}
+    \caption[Fixed vs. Variable Context Models]{Fixed vs. Variable Context Models}\label{fig:intro:fixed-vs-variable-context-models}
+\end{figure}
+\Autoref{fig:intro:fixed-vs-variable-context-models} offers a closer look at the model's workflow based on the context and query length. Incoming data from logging and telemetry gets aggregated in raw form such as string format in case of logs or integer values in case of signal strength. The model architectures in track 1, map a fixed number of input channels to a fixed number of output channels. The context defining the relationship between input and output, gets frozen at the time of training. Because the number of input channels remain fixed, the model functions on a fixed query length, in turn restricting the use cases addressed through that model. Model architectures in track 1, tend to be light weight, as they may employ machine learning or a set of linear neural network layers, tightly coupled to the raw format of the input data. In track 2, lifting mechanisms move raw data format to an intermediate representation. For example, numerical values get lifted to their natural language counterpart residing in the model's vocabulary. Contrary to track 1, the query length can vary with supplementary context, resulting in query of flexible lengths. Due to the complex inference procedures the model architecture applies, the complexity of the model also grows. Due to the flexible query space, input channels can also vary to accommodate multiple use cases. Models in track 2, employ complex architectures such as transformers used in \ac{LLM}, increasing the model size and the training complexity.
 
-% What are the major keywords that matter?
-Problem statement and major keyword definitions.
+\begin{figure}[tbh]
+    \centering
+    \includegraphics[scale=0.6]{1_Introduction/Introduction-intro.problem-statement.query_vs_context_matrix.drawio.pdf}
+    \caption[Context space vs. query space matrix comparison]{Context space vs. query space matrix comparison}\label{fig:intro:contex-vs-query-space-matrix}
+\end{figure}
+
+\Autoref{fig:intro:contex-vs-query-space-matrix} summarizes the decision space, based on the context vs. query space. The chosen model architecture has a direct consequence on how many uses cases it can accommodate (flexibility: use cases), training simplicity, response time and the accepted data formats. For example, a \ac{RAN} application that runs in near-real-time (10 ms to 1s) benefits from fixed context and fixed query, requiring lower response time with accurate predictions. In contrast, \ac{SMO} can run a transformer architecture that considers a far wider context involving multiple domains and applies a strategic action suitable for a broader network, because the \ac{SMO} can afford the compute and can deliver actions in larger non-real-time scale (> 1s), with larger scope for decision making. \Autoref{fig:intro:contex-vs-query-space-matrix} categories merits of a model in a matrix, emphasizing the idea of collaboration between models supported by their corresponding strengths. In other words a single model can't fulfil the demands of the complete \ac{NMS}. \Autoref{fig:intro:contex-vs-query-space-matrix} also underlines the responsibility of the \ac{NMS} to leverage the model architecture symmetric to the execution environment, data stream and the mandated response time. The consequence of deviating into an asymmetric setup can lead to explosion of track-1 models, where models get tightly coupled to raw data streams introducing more rigidity. On the other hand, employing a track-2 model as a general approach to optimization problems in the system leads to higher response time and increased costs, sacrificing the accuracy of results.
+
+\begin{figure}[tbh]
+    \centering
+    \includegraphics[scale=0.6]{1_Introduction/Introduction-intro.problem-statem.context_vs_cost.drawio.pdf}
+    \caption[Context space vs. Cost Comparison]{Context space vs. Cost Comparison}\label{fig:intro:contex-space-vs-cost-comparison}
+\end{figure}
+
+Private network operators may tend to deploy their business logic using models in track-2 depicted in \Autoref{fig:intro:fixed-vs-variable-context-models}, as natural language makes it easier to express the surrounding data associated with the context and training. Specifically, when using off-the-shelf foundation model such \acp{LLM}, for example ChatGPT or Claude. The plot in \Autoref{fig:intro:contex-space-vs-cost-comparison} shows the pitfall the operator faces with cumulative total cost plotted against cumulative inference. The word cumulated in this context represents, the combined and varying length of the query and supplementary context one feeds to the \ac{LLM}. Cumulative in this context refers to the combination of context window plus the query posed to a foundation model such as \ac{LLM}. Initial onboarding efforts to using an off the shelf foundation model can be inexpensive, as it's easier for the operator to express in natural language without sticking to core programming language or knowing the underlying technology. As the inference window, and specifically the context such as business data, logic and topology gets introduced to the model, the inference window grows by incurring exponential costs with the third-party foundation model employing larger reasoning mechanisms. The effect gets more pronounced when multiple \ac{AI} agents work together consuming more tokens in the cumulative inference. Because foundation models train on large plethora of generic datasets, each query in order to generate a response triggers the body of model weights incurring greater compute costs each time an inference gets triggered. As an alternative, the operator can benefit from low weight proprietary models trained on their business data, requiring a fraction of the compute power, however the approach demands an upfront investment in designing relevant data pipelines and training ecosystem. Any increase in cumulative inference, requires a proportional increase in compute resources. The difference between proprietary and third-party foundation models become more pronounced, with the costs associated to the foundation models rising more steeply compared to the proprietary models.
+
+This dissertation demonstrates that autonomous telecommunications networks are achievable at scale—and remain economically viable for private network operators when disaggregated control loops remain grounded in structured knowledge representations and compact, domain-tailored \ac{AI} models. The system leverages the model diversity grounded by uniform knowledge representation, demonstrating a collective intelligence by leveraging diverse model architectures.  
+
+The dissertation defines the following key words:
+\begin{itemize}
+    \item \ac{AI}: 
+    \item Knowledge Graph:
+    \item Intent:
+    \item \ac{ML}
+    \item \ac{GNN}:
+\end{itemize}
+
 \section{Key Research Questions Addressed by the Dissertation}\label{section:introduction:key-research-questions}
-% Present the key research questions addressed by the thesis. Get it from the Gemini output.
-
 Key research questions addressed by the dissertation.
+
 \section{Scope of the Thesis and Major Contributions}\label{section:introduction:scope-of-the-thesis-and-major-contributions}
 % TM Forum and such bodies provide a framework for the use of AI in telecommunication networks.
 

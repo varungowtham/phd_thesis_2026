@@ -93,3 +93,22 @@ What's missing? Narrow your focus from a broader topic to a specific issue at ha
     - Conclusion:
         - Further work to be carried out in this regard to explore KG approach to larger ecosystems.
         - Incorporation of a correct strategy in the inclusion into 6G is needed.
+
+
+# Links
+- SotA on models: https://share.gemini.google/Heqvx45S0Yq1
+Lineage,Milestone,Primary Citation,Preprint vs. Venue Year
+CNNs & Vision,LeNet-5,LeCun et al. (Proc. IEEE),1989 (early CNN) / 1998
+,AlexNet,"Krizhevsky, Sutskever, & Hinton (NeurIPS)",2012
+,VGG & GoogLeNet,Simonyan & Zisserman (ICLR); Szegedy et al. (CVPR),2014 (arXiv) / 2015
+,ResNet,He et al. (CVPR),2015 (arXiv) / 2016
+,Vision Transformer (ViT),Dosovitskiy et al. (ICLR),2020 (arXiv) / 2021
+Sequence & LLMs,LSTM,Hochreiter & Schmidhuber (Neural Computation),1997
+,Transformer,Vaswani et al. (NeurIPS),2017
+,BERT & GPT-1,Devlin et al. (NAACL); Radford et al. (OpenAI Tech Report),2018 (arXiv/TR) / 2019 (BERT)
+,GPT-2 & T5,Radford et al. (OpenAI); Raffel et al. (JMLR),2019 (arXiv/TR) / 2020 (T5)
+,GPT-3 & GPT-4,Brown et al. (NeurIPS); OpenAI (arXiv:2303.08774),2020 / 2023
+Graph & KG,DeepWalk / node2vec,Perozzi et al. (KDD); Grover & Leskovec (KDD),2014 / 2016
+,GCN,Kipf & Welling (ICLR),2016 (arXiv) / 2017
+,GAT,Veličković et al. (ICLR),2017 (arXiv) / 2018
+,Graph Transformers,"Ying et al. (Graphormer, NeurIPS); Rampášek et al. (GraphGPS, NeurIPS)",2021 / 2022

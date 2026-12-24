@@ -10,3 +10,40 @@ In this chapter, all fundamentals that are necessary to understand this work are
     \item \ac{AI} and \ac{ML} enabled orchestration and management: the advances in neural network architectures, availability of data sources and compute infrastructure \ac{AIML} augments the traditional \ac{PBMC} with models capable of learning to facilitate network autonomy, alleviating or ideally replacing design time complexity with run-time flexibility \parencite{Ouyang-2022-next-decate-of-telecommunications-ai} such that the network seamlessly adapts to the underlying requirements and,
     \item Complex applications and end-systems: due to the emergence of private networks (campus networks) leveraging the dis-aggregated ecosystem, the use cases tend to vary in abstraction levels and hence demand complex integrations. Furthermore, with the ecosystem open for third party vendors, the network should meet stringent performance criteria needed by a spectrum of applications in \ac{eMBB}, \ac{URLLC} and \ac{mMTC} domains \parencite{erunkulu-2021-55-mobile-communication-applications}.
 \end{enumerate*}
+
+Consider a \ac{CCL} that forms the closed management loop consisting of components that
+\begin{enumerate*}
+    \item sense the environment,
+    \item employ a control logic that acts on the sensed information and available context, and
+    \item emit the computed decision back to the environment.
+\end{enumerate*}
+A \ac{CCL} represents an atomic block at the lowest level of abstraction. Composing multiple \acp{CCL} with interleaved logic results in a \ac{CCL} of higher order abstraction that can steer a collection of managed elements. \Autoref{subfig:intro:mape-k-paradigm} presents a well-established framework for implementing \ac{CCL}; the so called \ac{MAPE-K} loop acts as a basis for traditional management systems. The \emph{Knowledge} depicts a substrate that holds the necessary knowledge  in the form as deemed suitable for the use case. The \emph{Monitor} block senses the environment, if needed  \ac{CCL}. The \emph{Analyze} computes a result based on a control logic, and forwards the result to \emph{Plan} for the translation of the generated result. \ac{MAPE-K} fits into the \ac{CCL} structure, providing the ecosystem for \ac{NMS} to insert probes for \ac{FCAPS}.
+
+\Autoref{subfig:intro:network-managed-components} overlays the \ac{CCL} onto the \ac{MAPE-K} inculcating the following key infrastructural components:
+\begin{enumerate*}
+    \item the core-network and \ac{RAN}: together deliver the functional features of the cellular network as experienced by the user,
+    \item the cloud: hosts the software-defined blocks through the framework of \ac{VNF} and micro-service like architecture executed on top of specialized or \ac{COTS} computing and storage,
+    \item transport network: glues the participating components by routing the network traffic between them and,
+    \item the \ac{RU} as a hardware device that's physically consisting of the antenna and access technology.
+\end{enumerate*}
+
+\begin{figure}[tbh]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[scale=0.6]{1_Introduction/Introduction-mape-k.drawio.pdf}
+        \caption[The \ac{MAPE-K} Closed Control Loop Management Paradigm]{The \ac{MAPE-K} Closed Control Loop Management Paradigm}
+        \label{subfig:intro:mape-k-paradigm}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[scale=0.7]{1_Introduction/Introduction-Management-Paradigms.drawio.pdf}
+        \caption[The Network Management Paradigm]{Components of a Cellular Network}
+        \label{subfig:intro:network-managed-components}
+    \end{subfigure}
+    \caption[The Network Management Paradigm]{The Closed Loop Network Management Framework}
+    \label{fig:intro:management-framework}
+\end{figure}
+
+% To simplify the management of complex network along with assuring agreed \ac{SLA} constraints, the \ac{NMS} has also evolved in parallel to tackle the management and orchestration of the cellular network. Consider \Autoref{subfig:intro:mape-k-paradigm} depicting the management paradigm that applies management actions in a \ac{CCL} following the \ac{MAPE-K} framework.
+
+\ac{PBMC} and \ac{AIML} operate on different principles. \ac{PBMC} relies on explicit imperative steps to apply the necessary logic to solve a problem. On the other hand, \ac{AIML} uses a combination of training data and a suitable model architecture, such that the required patterns residing in the training data gets captured by the model architecture during the training process.
