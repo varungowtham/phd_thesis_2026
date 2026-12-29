@@ -27,7 +27,7 @@ As the network grew, the so-called \ac{NMS} evolved in parallel to assist the op
 
 \begin{figure}[tbh]
     \centering
-    \includegraphics[scale=0.7]{1_Introduction/Introduction-evolving-management-complexity.drawio.pdf}The \ac{NMS} morphs \ac{OAMP} tasks into simplified interfaces, such that the interface shields the operator from convoluted structures, decisively reducing the exposed control surface and management overhead, thus lowering the time and manual effort leading to reduced \ac{CapEx} and \ac{OpEx}.
+    \includegraphics[scale=0.7]{1_Introduction/Introduction-evolving-management-complexity.drawio.pdf}
     \caption[Evolution of Network Management Paradigms Toward Intent-based and Organic Networks]{Evolution of Network Management Paradigms Toward Intent-based and Organic Networks}\label{fig:intro:evolving-management-paradigms}
 \end{figure}
 
@@ -64,7 +64,7 @@ The abstraction mechanisms offered by \ac{NMS} becomes more prominent for campus
 
 \begin{figure}[tbh]
     \centering
-    \includegraphics[scale=0.6]{1_Introduction/Introduction-intro.problem-statement.query_vs_context_matrix.drawio.pdf}
+    \includegraphics[scale=0.65]{1_Introduction/Introduction-intro.problem-statement.query_vs_context_matrix.drawio.pdf}
     \caption[Context space vs. query space matrix comparison]{Context space vs. query space matrix comparison}\label{fig:intro:contex-vs-query-space-matrix}
 \end{figure}
 
@@ -72,27 +72,81 @@ The abstraction mechanisms offered by \ac{NMS} becomes more prominent for campus
 
 \begin{figure}[tbh]
     \centering
-    \includegraphics[scale=0.6]{1_Introduction/Introduction-intro.problem-statem.context_vs_cost.drawio.pdf}
-    \caption[Context space vs. Cost Comparison]{Context space vs. Cost Comparison}\label{fig:intro:contex-space-vs-cost-comparison}
+    \includegraphics[scale=0.7]{1_Introduction/Introduction-intro.problem-statem.context_vs_cost.drawio.pdf}
+    \caption[Cumulative Total Cost vs. Cumulative Inference]{Cumulative Total Cost vs. Cumulative Inference}\label{fig:intro:contex-space-vs-cost-comparison}
 \end{figure}
 
 Private network operators may tend to deploy their business logic using models in track-2 depicted in \Autoref{fig:intro:fixed-vs-variable-context-models}, as natural language makes it easier to express the surrounding data associated with the context and training. Specifically, when using off-the-shelf foundation model such \acp{LLM}, for example ChatGPT or Claude. The plot in \Autoref{fig:intro:contex-space-vs-cost-comparison} shows the pitfall the operator faces with cumulative total cost plotted against cumulative inference. The word cumulated in this context represents, the combined and varying length of the query and supplementary context one feeds to the \ac{LLM}. Cumulative in this context refers to the combination of context window plus the query posed to a foundation model such as \ac{LLM}. Initial onboarding efforts to using an off the shelf foundation model can be inexpensive, as it's easier for the operator to express in natural language without sticking to core programming language or knowing the underlying technology. As the inference window, and specifically the context such as business data, logic and topology gets introduced to the model, the inference window grows by incurring exponential costs with the third-party foundation model employing larger reasoning mechanisms. The effect gets more pronounced when multiple \ac{AI} agents work together consuming more tokens in the cumulative inference. Because foundation models train on large plethora of generic datasets, each query in order to generate a response triggers the body of model weights incurring greater compute costs each time an inference gets triggered. As an alternative, the operator can benefit from low weight proprietary models trained on their business data, requiring a fraction of the compute power, however the approach demands an upfront investment in designing relevant data pipelines and training ecosystem. Any increase in cumulative inference, requires a proportional increase in compute resources. The difference between proprietary and third-party foundation models become more pronounced, with the costs associated to the foundation models rising more steeply compared to the proprietary models.
 
-This dissertation demonstrates that autonomous telecommunications networks are achievable at scale—and remain economically viable for private network operators when disaggregated control loops remain grounded in structured knowledge representations and compact, domain-tailored \ac{AI} models. The system leverages the model diversity grounded by uniform knowledge representation, demonstrating a collective intelligence by leveraging diverse model architectures.  
+\begin{figure}[tbh]
+    \centering
+    \includegraphics[scale=0.22]{1_Introduction/venn-diagram-ai.pdf}
+    \caption[Hierarchical Taxonomy of Artificial Intelligence (AI), Machine Learning (ML), Representation Learning, and Deep Learning]{Hierarchical Taxonomy of Artificial Intelligence (AI), Machine Learning (ML), Representation Learning, and Deep Learning \cite{Goodfellow-et-al-2016}}\label{fig:intro:hierarchical-taxonomy}
+\end{figure}
+
+\begin{figure}[tbh]
+    \centering
+    \includegraphics[scale=0.4]{1_Introduction/Introduction-intent-based-networking-concept.drawio.pdf}
+    \caption[The \ac{IBN} \ac{CCL} for Autonomous Networking \cite{corici-2023-how-organ}]{The \ac{IBN} \ac{CCL} for Autonomous Networking \cite{corici-2023-how-organ}}\label{fig:intro:ibn-ccl}
+\end{figure}
 
 The dissertation defines the following key words:
 \begin{itemize}
-    \item \ac{AI}: 
-    \item Knowledge Graph:
-    \item Intent:
-    \item \ac{ML}
-    \item \ac{GNN}:
+    \item \textbf{\ac{AI} and \ac{ML}}: Recent market trends have used \ac{AI} as a synonym to \ac{LLM}. As depicted in \Autoref{fig:intro:hierarchical-taxonomy} cited from \cite{Goodfellow-et-al-2016}, the venn diagram shows that \ac{AI} encompasses a collection of architectures including, deep learning (where artificial neurons form the building blocks enabling the learning capability), representation learning (where raw data structures get lifted into their respective representation in the learned space) and \ac{ML} (where mathematical structures showcase and ground the learning principles). One has to weigh the \ac{AIML} architecture with the use cases to select from a collection of theoretical approaches as depicted in \Autoref{fig:intro:hierarchical-taxonomy}. Applying it in practice into the telecommunication networks brings trade-offs as depicted in \Autoref{fig:intro:contex-vs-query-space-matrix}. In the rest of the document, the keyword \ac{AI} refers to the superset of predictive algorithms that can learn from data. In other words, \ac{AI} represents the set of all models that exhibit capability to learn.
+    \item \textbf{\ac{KG}}: A graph presents . A graph by consequence of its structure represents certain information. For example, the atoms connect to other atoms through a chemical bond, representing a molecule. A \ac{KG} represents a knowledge in which the nodes represent units of concepts. Contrasting to a simple graph, a \ac{KG} leverage different types of edges, relating the nodes together. In other words, a \ac{KG} consists of a set of graphs, stacked one on top of another, with each graph as an instance using a single edge. By method of stacking the graphs together, a \ac{KG} represents a body of knowledge.
+    \item \textbf{\ac{GNN}}: A class of deep learning designed to learn patterns from structured data such as graphs. \ac{GNN} uses the inherent structure to map each node and edge to a multi-dimensional space resulting in richer representation. \ac{GNN} also uses representation learning, in which it uses message passing, with nodes gather and combining information from neighboring nodes, thus enriching the item and context associated to the generated representation.
+    \item \textbf{Policy}: The \ac{IETF} \ac{RFC} 9315 \cite{rfc9315-2022-ibn-concepts-and-definitions} defines policies as ``a set of rules that governs the choices in behavior of a system.'' Before this definition, \ac{RFC} 3198 viewed policy as ``a definite goal, course or method of action to guide and determine present and future decisions.'' Both definitions point to, as explained in \Autoref{section:introduction:context-and-motivation}, a hard-coded logic, thought out well during the design phase to accounting to the end result and edge cases.
+    \item \textbf{Intent}: The \ac{IETF} \ac{RFC} 7575 \cite{rfc7575-2015-autonomic-networking-definitions-and-design-goals} in 2015, defined intent as ``an abstract, high-level policy used to operated the network.'' The \ac{IETF} \acp{RFC} 9315 and 9316 \cite{rfc9315-2022-ibn-concepts-and-definitions,rfc9316-2022-intent-classification} in 2022 updated the definition of an intent as ``a set of operational goals (that a network should meet) and outcomes (that a network is supposed to deliver) defined in a declarative manner without specifying how to achieve or implement them.'' The change in definition demonstrates the shift in conceptual understanding of intents in the age of autonomous networking enabled by advances in \ac{AIML} approaches. By letting the system decide how a logic gets implemented, intents depart from hard-coded logic or rules as used in policies. The TM Forum Autonomous Networks Projects provides an updated definition of intent as ``a formal specification of all expectations including requirements, goals, and constraints given to a technical system.''
+    \item \textbf{\ac{PBMC}}: \ac{RFC} 9315 \cite{rfc9315-2022-ibn-concepts-and-definitions} defines \ac{PBMC} as ``a model for running and controlling networks or distributed systems through reusable, device-independent rules rather than manual, box-by-box configuration.'' The definitions pertaining to policy and \ac{PBMC} point to automation such that manual effort in repetitive tasks get taken over the \ac{NMS}.
+    \item \textbf{\ac{IBN}}: \ac{RFC} 9315 \cite{rfc9315-2022-ibn-concepts-and-definitions} provides the definition of \ac{IBN} as ``a network that can be managed using intent.'' A \ac{NMS} supporting \ac{IBN} should possess the ability to translate a high level declarative goal into network actions. \Autoref{fig:intro:ibn-ccl} depicts a \ac{CCL} employing the \ac{IBN} mechanism. \ac{IBN} expects to accepts one or more intents that may compete for outcome, that gets decided by a model which in turn generates the respective network action. The knowledge and state of the system gets updated periodically to let the decision making model generate the most optimal outcome.
 \end{itemize}
 
 \section{Key Research Questions Addressed by the Dissertation}\label{section:introduction:key-research-questions}
-Key research questions addressed by the dissertation.
+This dissertation demonstrates that autonomous telecommunications networks are achievable at scale—and remain economically viable for private network operators when disaggregated control loops remain grounded in structured knowledge representations and compact, domain-tailored \ac{AI} models. The system leverages the model diversity grounded by uniform knowledge representation, demonstrating a collective intelligence by leveraging diverse model architectures. In order to prepare an autonomous \ac{NMS} approachable by private network operators, following \acp{RQ} guide a systematic investigation into achieving network autonomy:
+\begin{itemize}
+    \item \textbf{\ac{RQ}-1}: How to formally represent complex, heterogeneous state of telecommunication network while bridging multi-domain physical topologies with efficient \ac{AIML} training and inference?
+    \item \textbf{\ac{RQ}-2}: How can graph-based neural network architectures capture horizontal multi-domain topologies and spatial dependencies to enable low-latency, autonomous inner \acp{CCL} with minimal human supervision?
+    \item \textbf{\ac{RQ}-3}: How can compact, \ac{KG}-grounded Transformer architectures and operational data lifecycles translate high-level intent into executable policies across vertical abstraction levels while satisfying the \ac{CCL} operational constraints?
+    \item \textbf{\ac{RQ}-4}: How can the semantical representation and hybrid \ac{GNN}-Transformer pipeline be optimized into a sovereign, cost-effective workflow for campus network operators across open heterogeneous ecosystems?
+\end{itemize}
 
-\section{Scope of the Thesis and Major Contributions}\label{section:introduction:scope-of-the-thesis-and-major-contributions}
+\section{Scope of the Dissertation and Major Contributions}\label{section:introduction:scope-of-the-thesis-and-major-contributions}
+\begin{figure}[tbh]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[scale=0.6]{1_Introduction/Introduction-mape-k.drawio.pdf}
+        \caption[The \ac{MAPE-K} Closed Control Loop Management Paradigm]{The \ac{MAPE-K} Closed Control Loop Management Paradigm}
+        \label{subfig:intro:mape-k-paradigm}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[scale=0.7]{1_Introduction/Introduction-Management-Paradigms.drawio.pdf}
+        \caption[The Network Management Paradigm]{Components of a Cellular Network}
+        \label{subfig:intro:network-managed-components}
+    \end{subfigure}
+    \caption[The Network Management Paradigm]{The \ac{CCL} Network Management Framework}
+    \label{fig:intro:ccl-management-framework}
+\end{figure}
+
+\Autoref{section:introduction:problem-statement-and-keyword-definitons} outlines the challenges inhibiting operators from leveraging the powerful flexible abstractions that \ac{AIML} offers. Channeling diverse data streams and integrating heterogeneous components, into \ac{AIML} becomes tedious and expensive as the scale grows. Operators shy away from feeding proprietary data into models trained and/or hosted at third party ecosystems. Although vendors of off-the-shelf \ac{LLM} models advocate a lower barrier to entry, the cumulative cost vs. cumulative inference comparison shown in \Autoref{fig:intro:contex-space-vs-cost-comparison} illustrates advantages of a proprietary model over an off-the-shelf \ac{LLM} or agentic architectures.
+
+This dissertation incorporates \ac{AIML} as a native approach that can also augment with the existing \ac{PBMC}. With the resulting sovereignty over data-to-model workflows, operators can choose the model architecture at will and tune the performance as needed with predictable costs as delineated in \Autoref{fig:intro:contex-space-vs-cost-comparison}. \Autoref{fig:intro:ccl-management-framework} presents the \ac{CCL} framework that has guided the design of \ac{NMS}. Most notably, the \ac{MAPE-K} architectural framework depicted in \Autoref{subfig:intro:mape-k-paradigm} has set the strategic vision for self-adaptive and autonomous networks \cite{kephart-2003-vision-of-autonomic-computing}. The feedback loop consists of four sequential steps ---monitor (collect data from the infrastructure), analyze (filter the necessary data), plan (apply the business logic on the selected data) and execute---, that work in conjunction with knowledge deemed essential to the loop. \Autoref{subfig:intro:network-managed-components} applies the \ac{MAPE-K} to the 6G management, separating the 6G infrastructure (abstracted as transport network, cloud, core-network and \ac{RAN}) from the \ac{AIML} workflows. Bridging them together, the Telemetry and Observation keeps the knowledge layer to the current state of the system. The Programmability and Automation, as explained in \Autoref{section:introduction:context-and-motivation} for the \ac{API} and interfaces offered by the managed components and \ac{PBMC}.
+
+As \ac{AIML} models solely depend on data to extract relevant patter for decision making, the underlying technologies become agnostic to the models. The dissertation exploits this insight to divide the system into two domains, the first contains the model architectures and the related data-to-model workflows and the second section contains the rest
+
+
+The system developed by the 
+The dissertation separates \ac{AIML} from the rest of the entities as depicted in \Autoref{subfig:intro:network-managed-components}, 
+
+
+to specifically design and develop the models along with the necessary knowledge layer. It shows that \ac{AIML} rests on data first perspective, which results in \ac{AIML} being agnostic to the technologies of the underlying managed components. This assumes that the managed components residing in an active system provides interfaces for telemetry and control. Specific mechanisms lift and un-lift the knowledge to and from the model's vocabulary space to form the Intelligence and Autonomy layer, accessible through a highly abstracted intent interface. Using the intent interface the operator can expose selected vocabulary or control commands  to the \ac{OSS} and \ac{BSS}, and automating the model learning process to adapt to the network's growing complexity.
+
+% \begin{figure}[tbh]
+%     \centering
+%     \includegraphics[scale=0.5]{1_Introduction/Introduction-imf-architecture.drawio.pdf}
+%    \caption[Architecture of \ac{IMF}]{Architecture of \ac{IMF}}\label{fig:intro:imf-architecture}
+% \end{figure}
+
 % TM Forum and such bodies provide a framework for the use of AI in telecommunication networks.
 
 % Alternatively telecom operators are already gearing up for the introduction of LLMs and agentic architecture.

@@ -112,3 +112,64 @@ Graph & KG,DeepWalk / node2vec,Perozzi et al. (KDD); Grover & Leskovec (KDD),201
 ,GCN,Kipf & Welling (ICLR),2016 (arXiv) / 2017
 ,GAT,Veličković et al. (ICLR),2017 (arXiv) / 2018
 ,Graph Transformers,"Ying et al. (Graphormer, NeurIPS); Rampášek et al. (GraphGPS, NeurIPS)",2021 / 2022
+
+# Research questions
+
+These research questions form a very solid progression. You have successfully structured them to move from **Data/Representation** (RQ-1) to **AI Architecture** (RQ-2), then to **System Operations** (RQ-3), and finally to **Business/Operational Impact** (RQ-4). 
+
+However, they currently read a bit too broadly. In a PhD thesis, your RQs should ideally hint at the specific novelties you are introducing (like graphs, semantics, or intent) rather than asking general industry questions. 
+
+Here is a breakdown of what works well, what needs tightening, and suggested revisions to make them punchier and more specific to your work.
+
+### RQ-1: Representation & ML Readiness
+* **Original:** What are the considerations towards having an apt and concise representation of network to capture the complex system state simultaneously enabling efficient training and inference of models?
+* **Critique:** Good foundational question, but "considerations towards having an apt and concise representation" is slightly passive and vague. You want to hint at the *semantic/graph* nature of your solution.
+* **Suggested Polish:** *How can the complex, heterogeneous state of a telecommunication network be formally represented to bridge multi-domain physical topologies with efficient machine learning training and inference?*
+
+### RQ-2: AI Architecture & Control Loops
+* **Original:** What are the most suitable model architectures and their arrangement to enable horizontal (domains) and vertical (abstraction levels) concerns satisfying closed control loops with minimum human supervision?
+* **Critique:** This is a fantastic question. The distinction between horizontal (RAN/Core/Transport) and vertical (high-level intent to low-level config) is a great way to frame your GNN + Transformer approach. The word "arrangement" could just be sharpened.
+* **Suggested Polish:** *Which hybrid neural architectures best capture both horizontal domain heterogeneity and vertical abstraction levels to enable autonomous, closed control loops with minimal human supervision?*
+
+### RQ-3: Autonomy Mechanisms
+* **Original:** What are the necessary mechanisms required to achieve network autonomy?
+* **Critique:** This is too broad. "Mechanisms for network autonomy" could mean anything from physical hardware to policy algorithms. You should tie this directly to the claims you made in your introduction about fulfilling strict **data lifecycles, latency requirements, and intent translation**.
+* **Suggested Polish:** *What system mechanisms and data lifecycles are required to autonomously translate high-level intent into executable policies while satisfying the strict latency constraints of telecommunication networks?*
+
+### RQ-4: Operator Impact & Ecosystems
+* **Original:** Which advancements when incorporated into Network Management (NM) can specifically benefit campus network operators and yet manage an open, heterogeneous and diverse telecommunication network ecosystem [0]?
+* **Critique:** Introducing "campus network operators" here is a great practical anchor, especially since it aligns with your goal of providing a cost-effective, end-to-end managed alternative to expensive vendor lock-in. The phrasing "Which advancements when incorporated" is a bit clunky.
+* **Suggested Polish:** *How can semantic intermediate representations and cognitive AI be operationalized to provide campus network operators with sovereign, cost-effective management over open and heterogeneous telecommunication ecosystems?*
+
+By tightening the phrasing, the RQs now explicitly mirror the core technical claims (semantic graphs, hybrid AI, latency/lifecycles, and operator sovereignty) that you established in your introduction.
+
+Here is the structural mapping that binds your refined Research Questions directly to the flow of your thesis chapters. This ensures your evaluators can clearly see how each chapter systematically answers a specific question.
+
+### Mapping Research Questions to Thesis Chapters
+
+*   **RQ-1: Representation & ML Readiness** 
+    *How can the complex, heterogeneous state of a telecommunication network be formally represented to bridge multi-domain physical topologies with efficient machine learning training and inference?*
+    *   **Addressed in:** **Chapter 3 (Unified Semantic Modeling for Heterogeneous Networks)**
+    *   **Alignment:** This chapter directly answers RQ-1 by detailing the creation of the RDF Knowledge Graph. It explains how raw, disparate telemetry from the RAN, Core, and Transport networks is ingested and transformed into a unified, machine-readable intermediate data structure (the semantic representation) that is optimized for downstream ML tasks.
+
+*   **RQ-2: AI Architecture & Control Loops** 
+    *Which hybrid neural architectures best capture both horizontal domain heterogeneity and vertical abstraction levels to enable autonomous, closed control loops with minimal human supervision?*
+    *   **Addressed in:** **Chapter 4 (Hybrid GNN-Transformer Reasoning Engine for Intent Management)**
+    *   **Alignment:** This chapter explicitly tackles RQ-2. It demonstrates how Graph Neural Networks (GNNs) solve the horizontal domain challenge by learning topological dependencies from the RDF graphs, while Transformers address the vertical challenge by parsing high-level intent semantics into executable configurations. 
+
+*   **RQ-3: Autonomy Mechanisms** 
+    *What system mechanisms and data lifecycles are required to autonomously translate high-level intent into executable policies while satisfying the strict latency constraints of telecommunication networks?*
+    *   **Addressed in:** **Chapter 5 (System Architecture, Data Lifecycles, and Closed-Loop Orchestration)**
+    *   **Alignment:** RQ-3 shifts from the models to the *system engineering*. Chapter 5 answers this by mapping out the actual software architecture, telemetry ingestion pipelines, and execution mechanisms necessary to deploy the models from Chapter 4 within the strict sub-second latency and data lifecycle constraints of a production telecom environment.
+
+*   **RQ-4: Operator Impact & Ecosystems** 
+    *How can semantic intermediate representations and cognitive AI be operationalized to provide campus network operators with sovereign, cost-effective management over open and heterogeneous telecommunication ecosystems?*
+    *   **Addressed in:** **Chapter 6 (Experimental Evaluation and Comparative Analysis)**
+    *   **Alignment:** This chapter provides the empirical proof for RQ-4 (and validates the first three RQs). It answers the "operator impact" question by evaluating the end-to-end system in a campus/heterogeneous network context. It compares the cost, latency, and operational sovereignty of your open, IBN-driven approach against traditional, proprietary vendor solutions.
+
+### The Overarching Flow
+Your thesis now follows a perfectly linear academic narrative:
+1. **The Data (Chapter 3 / RQ-1):** How do we structure the network data?
+2. **The Brain (Chapter 4 / RQ-2):** How do we reason over that data?
+3. **The Body (Chapter 5 / RQ-3):** How do we execute those decisions fast enough?
+4. **The Impact (Chapter 6 / RQ-4):** Does this actually help the operator save money and gain control?
